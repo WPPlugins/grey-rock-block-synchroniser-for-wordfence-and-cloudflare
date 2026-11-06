@@ -5,7 +5,7 @@ Tags: wordfence, cloudflare, firewall, security, multisite
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.3.19
+Stable tag: 1.3.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -405,6 +405,11 @@ account list or a Custom Rule.
 
 == Frequently Asked Questions ==
 
+= Where do I report security bugs found in this plugin? =
+
+Please report security bugs found in the source code of the Grey Rock Block Synchroniser for Wordfence and Cloudflare plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/93e19a8b-539d-4806-a049-c03394124ead). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
+
 = Does Grey Rock update my DDNS record? =
 
 No. The existing DDNS provider remains responsible for updating DNS.
@@ -527,6 +532,10 @@ No.
 6. Configure a Cloudflare Custom Rule to block requests from addresses contained in the synchronised IP list.
 
 == Changelog ==
+
+= 1.3.20 =
+* Added Patchstack vulnerability disclosure reporting instructions to the plugin FAQ.
+* Documentation-only maintenance release; no changes to plugin runtime behaviour.
 
 = 1.3.19 =
 * Prevent stored Cloudflare API tokens from appearing in administration-page password fields.
@@ -760,6 +769,9 @@ No.
 * Updated Grey Rock branding and release packaging.
 
 == Upgrade Notice ==
+
+= 1.3.20 =
+Documentation-only update adding Patchstack vulnerability disclosure instructions.
 
 = 1.3.19 =
 Security maintenance update: prevents Cloudflare API token disclosure in administration-page HTML while preserving existing credentials.
