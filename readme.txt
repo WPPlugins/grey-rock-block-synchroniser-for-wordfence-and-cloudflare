@@ -5,7 +5,7 @@ Tags: wordfence, cloudflare, firewall, security, multisite
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.3.18
+Stable tag: 1.3.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -317,6 +317,23 @@ recent records from the current network. Historical blocked:wordfence requests
 require current IP-block authority; missing block type or expiry is not inferred
 from request counts. Throttles are not forwarded as IP blocks.
 
+= CVE-2026-115560 — Plugin non-applicability =
+
+CVE-2026-115560 has no identified impact on the reviewed Grey Rock
+plugin code. The documented PHP session-handling exploitation
+conditions are not present in the reviewed plugin execution path.
+
+The plugin does not initiate PHP sessions, change session
+serialisation handlers at runtime, or manipulate PHP session
+upload-progress functionality.
+
+This finding does not certify the hosting PHP runtime, WordPress,
+Wordfence, other plugins or dependencies. The underlying PHP
+vulnerability is not represented as patched.
+
+The existing plugin-scoped exception, approval history and
+security controls remain unchanged.
+
 == Installation ==
 
 1. Install and activate the current Wordfence release.
@@ -435,7 +452,7 @@ Yes. Account IP List mode can maintain one reusable account-level list. Each Clo
 
 = Does the plugin synchronise historical Wordfence firewall events? =
 
-Yes. It reads qualifying Wordfence WAF events recorded as `blocked:waf` within the configured lookback period.
+Yes. It reads qualifying `blocked:waf` and `blocked:wordfence` events within the configured lookback period. Historical plugin-block events require current Wordfence IP-block authority; missing block type or expiry is not inferred from event counts. Throttled requests are not forwarded as IP blocks.
 
 = What historical lookback periods are available? =
 
@@ -510,6 +527,12 @@ No.
 6. Configure a Cloudflare Custom Rule to block requests from addresses contained in the synchronised IP list.
 
 == Changelog ==
+
+= 1.3.19 =
+* Prevent stored Cloudflare API tokens from appearing in administration-page password fields.
+* Preserve existing Cloudflare credentials when the token field is left blank.
+* Maintain separate network and site credential ownership.
+* Extend credential security regression tests.
 
 = 1.3.18 =
 * Fixed AbuseIPDB reporting for Wordfence Known Malicious User-Agents detections.
@@ -737,6 +760,9 @@ No.
 * Updated Grey Rock branding and release packaging.
 
 == Upgrade Notice ==
+
+= 1.3.19 =
+Security maintenance update: prevents Cloudflare API token disclosure in administration-page HTML while preserving existing credentials.
 
 = 1.3.16 =
 Restores Oracle MySQL compatibility and aggregates Historical Audit without deleting historical evidence.
